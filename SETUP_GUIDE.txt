@@ -1,0 +1,73 @@
+LOCAL LANGUAGE ACCESSIBILITY TOOL - SETUP GUIDE (Windows, PowerShell)
+=====================================================================
+
+A) EVERY TIME YOU WORK ON THE PROJECT
+-------------------------------------
+1. Open the project folder in VS Code, then open a PowerShell terminal.
+
+2. Go to the project folder:
+     cd C:\Users\rishi\Downloads\Local-Language-Accessibility
+
+3. Activate the virtual environment:
+     .\venv\Scripts\Activate.ps1
+   You should now see (venv) at the start of the line.
+
+4. Start the app:
+     streamlit run home.py
+
+5. Open http://localhost:8501 in your browser.
+
+6. To stop the app, press Ctrl + C in the terminal.
+
+7. To leave the virtual environment:
+     deactivate
+
+
+B) FIRST-TIME SETUP ON A NEW COMPUTER
+-------------------------------------
+1. Install Python 3.10 and Git.
+
+2. Download the project (use your own repository address):
+     git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+     cd YOUR-REPOSITORY
+
+3. Create the virtual environment (only once):
+     python -m venv venv
+
+4. Activate it:
+     .\venv\Scripts\Activate.ps1
+
+5. Install the libraries:
+     python -m pip install -r requirements.txt
+
+6. Start the app:
+     streamlit run home.py
+
+
+C) USING THE APP
+----------------
+Audio File Translation:
+  choose a language, upload an English WAV file, click Translate Audio.
+
+Live Voice Translation:
+  choose a language, click START, allow the microphone, speak English.
+  Use headphones. Click STOP when finished.
+
+
+D) COMMON PROBLEMS
+------------------
+"running scripts is disabled on this system" when activating:
+     Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+   Then activate again.
+
+"ModuleNotFoundError":
+   Check that (venv) is showing, then:
+     python -m pip install -r requirements.txt
+
+Microphone connects but no text appears:
+     python -m pip show cryptography
+   If the version is 51 or higher:
+     python -m pip install "cryptography<51"
+
+No translation or no voice:
+   Check your internet connection. MyMemory may also have hit its usage limit.

@@ -1,0 +1,11 @@
+streamlit==1.65.0
+streamlit-webrtc==0.79.1
+aiortc==1.15.0
+av==17.1.0
+# Version 51 breaks the microphone connection with aiortc 1.15.0
+cryptography<51
+faster-whisper
+numpy
+SpeechRecognition
+requests
+gTTS
